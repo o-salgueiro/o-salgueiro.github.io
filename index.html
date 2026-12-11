@@ -95,6 +95,17 @@ height: auto;
 padding: .5rem 0;
   }
 }
+
+/* Hemeroteca: las dos noticias recientes siempre aparecen equilibradas. */
+#news-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.news-card{min-width:0}
+.news-card h3{margin:.65rem 0}
+.news-card p{line-height:1.55}
+.news-meta,.news-caption{color:var(--muted);font-size:.85rem}
+.news-caption{margin-top:.1rem}
+.news-read{display:inline-block;margin-top:.5rem;color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){#news-list{grid-template-columns:1fr}}
+
 </style>
 <script>try{if(!localStorage.getItem('lang')) localStorage.setItem('lang','es');}catch(e){}</script>
   <script type="application/ld+json">
@@ -295,46 +306,12 @@ padding: .5rem 0;
 <section id="novas">
   <div class="container">
     <h2 data-i18n="news.title">Noticias</h2>
-    <div class="grid-3" id="news-list">
-      <article class="card">
-        <img src="Logo.jpg" alt="Escudo de la Sociedad Deportiva O'Salgueiro" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:.8rem;margin-bottom:1rem">
-        <h3 data-i18n="news.xmas2026.title">O'Salgueiro celebra su tradicional encuentro navideño de socios</h3>
-        <p data-i18n="news.xmas2026.p1">La Sociedad Deportiva O'Salgueiro celebrará este próximo sábado 12 de diciembre su tradicional comida de Navidad, una ocasión especial para reunir a los socios y compartir una jornada de amistad, alegría y buenos deseos.</p>
-        <p data-i18n="news.xmas2026.p2">El encuentro tendrá lugar en A Gurita, escenario habitual de nuestras celebraciones. Los socios han sido informados de la convocatoria a través del grupo de WhatsApp del club.</p>
-        <p data-i18n="news.xmas2026.p3">Tras la comida, llegará uno de los momentos más esperados de la jornada: el sorteo de una cesta de Navidad y varias cajas de vino entre los asistentes. ¡Habrá que confiar en que la diosa Fortuna esté de nuestro lado!</p>
-        <p data-i18n="news.xmas2026.p4">La celebración continuará con música en directo a cargo de Mayra, a quien posiblemente acompañará David González al cajón flamenco, poniendo el ritmo y el ambiente festivo a una jornada que promete ser muy especial.</p>
-        <p data-i18n="news.xmas2026.p5">Será también una excelente oportunidad para despedir el año, intercambiar felicitaciones y brindar por un nuevo año lleno de salud, amistad y buenos momentos. Y, si además la suerte nos acompaña con nuestro número de la Lotería de Navidad, ¡mejor que mejor!</p>
-        <p style="font-weight:700" data-i18n="news.xmas2026.p6">La Junta Directiva de la S. D. O'Salgueiro desea a todos sus socios y familias unas muy Felices Fiestas y un Próspero Año Nuevo 2027.</p>
-        <p style="font-weight:700" data-i18n="news.xmas2026.p7">¡Feliz Navidad y mucha suerte para todos!</p>
-      </article>
-      <article class="card">
-        <img src="assets/veteranos55-cierre-temporada-gurita.jpg" alt="Veteranos +55 de O’Salgueiro compartiendo una comida en A Gurita" style="width:100%;height:auto;border-radius:.8rem;margin-bottom:.5rem">
-        <p data-i18n="news.season55.caption" style="font-size:.85rem;color:var(--muted);margin-top:0">Un momento de convivencia del equipo en A Gurita, septiembre de 2026.</p>
-        <h3 data-i18n="news.season55.title">Los Veteranos +55 del O’Salgueiro cierran una gran temporada en División de Honor</h3>
-        <p data-i18n="news.season55.p1">El equipo de Veteranos +55 de la S. D. O’Salgueiro no ha podido disputar la eliminatoria de cuartos de final del Campeonato Gallego de División de Honor, que debía celebrarse en Ourense, debido a las lesiones de varios de sus jugadores.</p>
-        <p data-i18n="news.season55.p2">Aunque supone una lástima no haber podido participar en esta fase final, en la que habría sido necesario superar los cuartos de final, las semifinales y la final para conquistar el campeonato, las posibilidades reales de luchar por el título eran reducidas.</p>
-        <p data-i18n="news.season55.p3">En cualquier caso, el balance de la temporada es muy positivo. El equipo ha conseguido con creces su principal objetivo: asegurar la permanencia en la máxima categoría del tenis gallego de Veteranos +55, lográndolo directamente en la liguilla y sin necesidad de disputar la fase por la permanencia.</p>
-        <p><strong data-i18n="news.season55.p4">¡Enhorabuena a todo el equipo por el esfuerzo, el compromiso y la excelente temporada realizada!</strong></p>
-      </article>
-      <article class="card">
-        <img src="assets/Veteranos%20%2B55%20O%C2%B4Salgueiro.jpg" alt="Equipo de Veteranos +55 de la S. D. O’Salgueiro en la pista de tenis" style="width:100%;height:auto;border-radius:.8rem;margin-bottom:1rem">
-        <h3 data-i18n="news.final55.title">Los Veteranos +55 del O’Salgueiro se clasifican para la fase final de División de Honor</h3>
-        <p data-i18n="news.final55.p1">El equipo de Veteranos +55 de la S. D. O’Salgueiro ha cerrado la liguilla del Campeonato Gallego de División de Honor en tercera posición. Con este resultado, disputará la fase final por el título y asegura su continuidad una temporada más en la máxima categoría del tenis gallego de Veteranos +55.</p>
-        <p data-i18n="news.final55.p2">El equipo sumó cinco puntos en cinco eliminatorias, con dos victorias, un empate y dos derrotas. La lucha por la tercera plaza estuvo muy igualada. El O’Salgueiro y el Mercantil de Pontevedra terminaron con los mismos puntos y el mismo balance de partidos, con 17 ganados y 13 perdidos. La diferencia de sets decantó el desempate a favor de nuestro equipo, que también quedó por delante del Club de Tenis A Pedralba y de la RSD Hípica de A Coruña.</p>
-        <p><strong data-i18n="news.final55.p3">¡Enhorabuena a todo el equipo por el esfuerzo durante la liguilla y mucha suerte en la fase final!</strong></p>
-      </article>
-     <article class="card">
-      <img src="Cartel%20de%20demoliciones%20sobre%20muro%20envejecido.jpg"
-     alt="Cartel de la noticia de los veteranos +55"
-     style="width:100%;height:auto;border-radius:.8rem;margin-bottom:1rem">
-  <h3 data-i18n="news.veterans.title">
-    ¡Nuestros veteranos +55 comienzan su aventura en División de Honor!
-  </h3>
-  <p data-i18n="news.veterans.text">
-    El equipo de veteranos +55 de la Sociedad Deportiva O Salgueiro comienza su participación en la División de Honor del Campeonato Gallego. Un nuevo reto deportivo que afrontamos con ilusión y ganas de disfrutar del tenis. ¡Mucha suerte a todo el equipo!
-  </p>
-</article>
+    <div class="grid-3" id="news-list" aria-live="polite">
+      <noscript>Para consultar nuestras noticias, activa JavaScript en el navegador.</noscript>
     </div>
+    <p style="text-align:center;margin:1.75rem 0 0">
+      <a id="news-archive-link" class="btn secondary" href="archivo-noticias.html">Archivo histórico de noticias →</a>
+    </p>
   </div>
 </section>
 
@@ -459,6 +436,8 @@ padding: .5rem 0;
 
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="news-data.js"></script>
+<script src="news-archive.js"></script>
 </body>
 </html>
 
