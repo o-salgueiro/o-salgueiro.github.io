@@ -21,7 +21,7 @@
   }
   function card(item, isArchive) {
     const lang = language(), article = document.createElement("article");
-    article.className = "card news-card"; article.id = isArchive ? item.id : "";
+    article.className = "card news-card"; article.id = isArchive === "detail" ? item.id : "";
     const img = document.createElement("img");
     img.src = item.image; img.alt = tr(item.key + ".title", lang);
     img.loading = "lazy"; img.style.cssText = "width:100%;height:175px;object-fit:" + (item.imageMode === "logo" ? "contain" : "cover") + ";border-radius:.8rem;margin-bottom:.6rem;background:white";
@@ -32,8 +32,8 @@
     if (item.captionKey) article.appendChild(textEl("p", tr(item.captionKey, lang), "news-caption"));
     const allText = item.singleText ? [tr(item.key + ".text", lang)] :
       Array.from({ length: item.paragraphs }, (_,i) => tr(item.key + ".p" + (i+1), lang));
-    if (isArchive) {
-      // Texto íntegro, no se elimina ni se resume ninguna noticia.
+    if (isArchive === "detail") {
+      // Solo la noticia seleccionada se presenta completa.
       allText.forEach((s,i) => {
         const p = textEl("p", s);
         if (!item.singleText && (i === allText.length-1 || (item.key === "news.xmas2026" && i === 5))) p.style.fontWeight = "700";
@@ -70,7 +70,7 @@
         Array.from({length:item.paragraphs},(_,i)=>tr(item.key+".p"+(i+1),lang)).join(" ")];
       return parts.join(" ").toLocaleLowerCase().includes(query);
     });
-    target.replaceChildren(...filtered.map(item => card(item,true)));
+    target.replaceChildren(...filtered.map(item => card(item,"archive")));
     document.getElementById("news-count").textContent = filtered.length + " " + L().found;
     document.getElementById("news-empty").hidden = filtered.length > 0;
     document.getElementById("news-empty").textContent = L().empty;
@@ -85,6 +85,40 @@
     category.options[1].text = L().tenis;
     category.options[2].text = L().social;
   }
+  function renderArchiveView() {
+    const target = document.getElementById("archive-list");
+    if (!target) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const selected = news.find(item => item.id === id);
+    const detail = document.getElementById("news-detail");
+    const filters = document.getElementById("archive-filters");
+    const listTop = document.getElementById("news-count");
+    const empty = document.getElementById("news-empty");
+    const backNews = document.getElementById("back-to-news");
+    const backArchive = document.getElementById("back-to-archive");
+    if (selected) {
+      // Un único artículo, nunca la hemeroteca completa.
+      detail.replaceChildren(card(selected,"detail"));
+      detail.hidden = false;
+      filters.hidden = true;
+      target.hidden = true;
+      listTop.hidden = true;
+      empty.hidden = true;
+      backNews.hidden = true;
+      backArchive.hidden = false;
+      backArchive.textContent = "← " + ({es:"Volver al archivo histórico",gl:"Volver ao arquivo histórico",en:"Back to news archive"})[language()];
+      document.getElementById("news-page-title").textContent = tr(selected.key+".title",language());
+    } else {
+      detail.replaceChildren();
+      detail.hidden = true;
+      filters.hidden = false;
+      target.hidden = false;
+      listTop.hidden = false;
+      backNews.hidden = false;
+      backArchive.hidden = true;
+      renderArchive();
+    }
+  }
   function init() {
     renderHome();
     if (document.getElementById("archive-list")) {
@@ -93,15 +127,14 @@
       years.forEach(y => { const o=document.createElement("option");o.value=String(y);o.textContent=y;yearEl.appendChild(o); });
       ["news-search","news-year","news-category"].forEach(id => {
         const el=document.getElementById(id);
-        el.addEventListener(id==="news-search"?"input":"change",renderArchive);
+        el.addEventListener(id==="news-search"?"input":"change",renderArchiveView);
       });
       // Página independiente: conserva la selección de idioma del club.
       document.querySelectorAll(".lang button").forEach(btn=>btn.addEventListener("click",()=>{
-        window.applyLang(btn.dataset.lang); renderArchive();
+        window.applyLang(btn.dataset.lang); renderArchiveView();
       }));
-      renderArchive();
-      const anchor = decodeURIComponent(location.hash.slice(1));
-      if(anchor) setTimeout(()=>document.getElementById(anchor)?.scrollIntoView(),0);
+      renderArchiveView();
+      window.addEventListener("hashchange", () => { renderArchiveView(); window.scrollTo(0,0); });
     }
   }
   document.addEventListener("DOMContentLoaded",init);
