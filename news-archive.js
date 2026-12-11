@@ -5,9 +5,9 @@
   const language = () => (["gl", "es", "en"].includes(document.documentElement.lang) ? document.documentElement.lang : "es");
   const tr = (key, lang) => (window.dict && ((window.dict[lang] || {})[key] || (window.dict.es || {})[key])) || key;
   const labels = {
-    es: { archive: "Archivo histórico de noticias", all: "Todas", allYears: "Todos los años", allCats: "Todas las categorías", tenis: "Tenis", social: "Vida social", search: "Buscar noticias...", found: "noticias encontradas", empty: "No hay noticias para esta búsqueda.", read: "Leer noticia completa", back: "Volver a Noticias", yearOnly: "Año", published: "Publicado" },
-    gl: { archive: "Arquivo histórico de novas", all: "Todas", allYears: "Todos os anos", allCats: "Todas as categorías", tenis: "Tenis", social: "Vida social", search: "Buscar novas...", found: "novas atopadas", empty: "Non hai novas para esta busca.", read: "Ler a nova completa", back: "Volver a Novas", yearOnly: "Ano", published: "Publicado" },
-    en: { archive: "News archive", all: "All", allYears: "All years", allCats: "All categories", tenis: "Tennis", social: "Social life", search: "Search news...", found: "articles found", empty: "No news matches this search.", read: "Read full story", back: "Back to News", yearOnly: "Year", published: "Published" }
+    es: { archive: "Archivo histórico de noticias", all: "Todas", allYears: "Todos los años", allCats: "Todas las categorías", tenis: "Noticias deportivas", social: "Vida social", search: "Buscar noticias...", found: "noticias encontradas", empty: "No hay noticias para esta búsqueda.", read: "Leer noticia completa", back: "Volver a Noticias", yearOnly: "Año", published: "Publicado" },
+    gl: { archive: "Arquivo histórico de novas", all: "Todas", allYears: "Todos os anos", allCats: "Todas as categorías", tenis: "Novas deportivas", social: "Vida social", search: "Buscar novas...", found: "novas atopadas", empty: "Non hai novas para esta busca.", read: "Ler a nova completa", back: "Volver a Novas", yearOnly: "Ano", published: "Publicado" },
+    en: { archive: "News archive", all: "All", allYears: "All years", allCats: "All categories", tenis: "Sports news", social: "Social life", search: "Search news...", found: "articles found", empty: "No news matches this search.", read: "Read full story", back: "Back to News", yearOnly: "Year", published: "Published" }
   };
   const L = () => labels[language()];
   function dateLabel(item) {
@@ -26,7 +26,7 @@
     img.src = item.image; img.alt = tr(item.key + ".title", lang);
     img.loading = "lazy"; img.style.cssText = "width:100%;height:175px;object-fit:" + (item.imageMode === "logo" ? "contain" : "cover") + ";border-radius:.8rem;margin-bottom:.6rem;background:white";
     article.appendChild(img);
-    const meta = textEl("div", dateLabel(item) + " · " + L()[item.category], "news-meta");
+    const meta = textEl("div", dateLabel(item), "news-meta");
     article.appendChild(meta);
     article.appendChild(textEl("h3", tr(item.key + ".title", lang)));
     if (item.captionKey) article.appendChild(textEl("p", tr(item.captionKey, lang), "news-caption"));
