@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivo de noticias · S. D. O'Salgueiro</title>
+<meta name="description" content="Archivo histórico de noticias de la Sociedad Deportiva O'Salgueiro. Consulta noticias por año, categoría o palabras en español, gallego e inglés.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--primary:#0b8457;--text:#1b1b1b;--muted:#5b5b5b;--ring:rgba(11,132,87,.25)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fafafa;color:var(--text)}
+a{color:inherit}.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+header{background:#fff;border-bottom:1px solid #e8eee9;position:sticky;top:0;z-index:10}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.6rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:650}
+.brand img{width:48px;height:48px;object-fit:contain}
+.lang{display:flex;gap:.35rem}
+.lang button{border:1px solid #ddd;background:#fff;padding:.4rem .65rem;border-radius:.5rem;cursor:pointer}
+.lang button.active{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+main{padding:2rem 0 3rem}
+h1{font-size:clamp(1.7rem,2.7vw,2.2rem);margin:.4rem 0 1.2rem}
+.back{display:inline-block;color:var(--primary);font-weight:650;text-decoration:none;margin-bottom:.3rem}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem;background:#fff;padding:1rem;border:1px solid #eee;border-radius:1rem;margin-bottom:1.3rem}
+.controls label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:.25rem}
+.controls input,.controls select{width:100%;padding:.7rem;border:1px solid #ccd9d1;border-radius:.5rem;background:#fff;font:inherit}
+#news-count{color:var(--muted);margin:0 0 1rem}
+#archive-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.card{background:#fff;border:1px solid #eee;border-radius:1rem;padding:1.25rem;box-shadow:0 6px 18px rgba(0,0,0,.04);min-width:0}
+.card h3{margin:.5rem 0 .7rem}
+.card p{line-height:1.55}
+.news-meta,.news-caption{color:var(--muted);font-size:.85rem}
+.news-caption{margin-top:.1rem}
+#news-empty{padding:2rem;text-align:center;background:#fff;border-radius:1rem}
+footer{padding:1.5rem 0;text-align:center;background:#0e0f0f;color:#e9f4ef}
+@media(max-width:740px){.controls{grid-template-columns:1fr}#archive-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+  <a class="brand" href="index.html#novas"><img src="Logo.jpg" alt="Logo O'Salgueiro"><span>Sociedad Deportiva O'Salgueiro</span></a>
+  <div class="lang" aria-label="Idiomas">
+    <button data-lang="gl" type="button">GL</button>
+    <button data-lang="es" type="button" class="active">ES</button>
+    <button data-lang="en" type="button">EN</button>
+  </div>
+</div></header>
+<main class="container">
+  <a id="back-to-news" class="back" href="index.html#novas">← Volver a Noticias</a>
+  <h1 id="news-page-title">Archivo histórico de noticias</h1>
+  <div class="controls">
+    <div><label for="news-search" id="search-label">Buscar por palabra o título</label><input id="news-search" type="search" placeholder="Buscar noticias..." autocomplete="off"></div>
+    <div><label for="news-year" id="year-label">Año</label><select id="news-year"><option value="">Todos los años</option></select></div>
+    <div><label for="news-category" id="category-label">Categoría</label>
+      <select id="news-category"><option value="">Todas las categorías</option><option value="tenis">Tenis</option><option value="social">Vida social</option></select>
+    </div>
+  </div>
+  <p id="news-count" aria-live="polite"></p>
+  <div id="archive-list"></div>
+  <p id="news-empty" hidden>No hay noticias para esta búsqueda.</p>
+</main>
+<footer>Sociedad Deportiva O'Salgueiro</footer>
+<script src="i18n.js"></script>
+<script src="news-data.js"></script>
+<script src="news-archive.js"></script>
+</body></html>
