@@ -36,7 +36,7 @@
       // Texto íntegro, no se elimina ni se resume ninguna noticia.
       allText.forEach((s,i) => {
         const p = textEl("p", s);
-        if (!item.singleText && i === allText.length-1) p.style.fontWeight = "700";
+        if (!item.singleText && (i === allText.length-1 || (item.key === "news.xmas2026" && i === 5))) p.style.fontWeight = "700";
         article.appendChild(p);
       });
     } else {
@@ -76,6 +76,9 @@
     document.getElementById("news-empty").textContent = L().empty;
     search.placeholder = L().search;
     document.getElementById("news-page-title").textContent = L().archive;
+    document.getElementById("search-label").textContent = ({es:"Buscar por palabra o título",gl:"Buscar por palabra ou título",en:"Search by keyword or title"})[language()];
+    document.getElementById("year-label").textContent = ({es:"Año",gl:"Ano",en:"Year"})[language()];
+    document.getElementById("category-label").textContent = ({es:"Categoría",gl:"Categoría",en:"Category"})[language()];
     document.getElementById("back-to-news").textContent = "← " + L().back;
     year.options[0].text = L().allYears;
     category.options[0].text = L().allCats;
